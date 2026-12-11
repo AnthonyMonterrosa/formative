@@ -1,0 +1,63 @@
+# Formative uses the existing shared Render PostgreSQL instance, in a separate
+# logical database named formative. Do not create a second paid database resource.
+services:
+  - type: web
+    name: formative-web
+    runtime: static
+    domains:
+      - formative.info
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: PUBLIC_SITE_URL
+        value: https://formative.info
+      - key: PUBLIC_API_BASE_URL
+        value: https://api.formative.info
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+  - type: web
+    name: formative-api
+    runtime: docker
+    domains:
+      - api.formative.info
+    plan: 0.5c-512mb
+    region: ohio
+    numInstances: 1
+    dockerfilePath: ./server/Formative.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    preDeployCommand: dotnet Formative.Api.dll --migrate-only
+    envVars:
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: RUN_MIGRATIONS_ON_START
+        value: 'false'
+      - key: STOREFRONT_URL
+        value: https://formative.info
+      - key: ALLOWED_ORIGINS
+        value: https://formative.info,https://www.formative.info,https://formative-web.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: COMMERCE_ENABLED
+        value: 'false'
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_SHIPPING_RATE_ID
+        sync: false

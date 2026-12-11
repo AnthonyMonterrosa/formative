@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+bin/
+obj/
+
+formative-offline-preview.html

@@ -1,0 +1,36 @@
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: formative
+      POSTGRES_USER: formative
+      POSTGRES_PASSWORD: formative-local-only
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U formative -d formative]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - formative-db:/var/lib/postgresql
+  api:
+    build:
+      context: .
+      dockerfile: server/Formative.Api/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8080:8080'
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DATABASE_URL: postgresql://formative:formative-local-only@database:5432/formative
+      LOCAL_DATABASE_NO_TLS: 'true'
+      RUN_MIGRATIONS_ON_START: 'true'
+      STOREFRONT_URL: http://localhost:4321
+      ALLOWED_ORIGINS: http://localhost:4321
+      COMMERCE_ENABLED: ${COMMERCE_ENABLED:-false}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_SHIPPING_RATE_ID: ${STRIPE_SHIPPING_RATE_ID:-}
+volumes:
+  formative-db:

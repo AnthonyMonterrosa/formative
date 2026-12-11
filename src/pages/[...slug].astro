@@ -1,0 +1,7 @@
+---
+import {pages,shell} from '../lib/pages.mjs';
+export function getStaticPaths(){return pages.map(page=>({params:{slug:page.path==='/'?undefined:page.path.slice(1,-1)},props:{page}}));}
+const {page}=Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={page.description}/><meta name="theme-color" content="#f4f6f8"/><link rel="icon" href="/media/mark.png" type="image/png"/><link rel="stylesheet" href="/styles.css"/><title>{page.title==='Formative'?page.title:`${page.title} | Formative`}</title></head><body><Fragment set:html={shell(page)}/></body></html>

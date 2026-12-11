@@ -1,0 +1,136 @@
+[
+  {
+    "id": "fluted-wall-organizer",
+    "name": "Fluted Wall Organizer",
+    "category": "Wall Organizers",
+    "basePriceCents": 3495,
+    "published": false,
+    "taxCode": null,
+    "summary": "Two storage surfaces and headed pegs keep the things you reach for every day in one place.",
+    "description": "A wall-mounted organizer designed around everyday essentials. A fluted backing, raised shelf edges and mushroom-style pegs combine storage with a consistent architectural detail.",
+    "details": [
+      "Fluted backing",
+      "Two storage surfaces",
+      "Headed hanging pegs",
+      "Four mounting positions"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "src": "/media/wall-lifestyle.webp",
+        "width": 1254,
+        "height": 1254,
+        "alt": "Rendered wall organizer with everyday essentials",
+        "label": "Lifestyle rendering"
+      },
+      {
+        "type": "image",
+        "src": "/media/wall-angle.webp",
+        "alt": "Angled view of the wall organizer",
+        "label": "Angled view"
+      },
+      {
+        "type": "image",
+        "src": "/media/wall-front.webp",
+        "alt": "Front view of the wall organizer",
+        "label": "Front view"
+      },
+      {
+        "type": "image",
+        "src": "/media/wall-detail.webp",
+        "alt": "Detail of headed pegs and fluted backing",
+        "label": "Detail of pegs and fluted backing"
+      }
+    ],
+    "options": [
+      {
+        "id": "color",
+        "label": "Color",
+        "values": [
+          {
+            "id": "slate",
+            "label": "Slate gray",
+            "swatch": "#656969",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "sand",
+            "label": "Sand",
+            "swatch": "#b8a995",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "sage",
+            "label": "Sage",
+            "swatch": "#919c88",
+            "priceDeltaCents": 300
+          },
+          {
+            "id": "chalk",
+            "label": "Chalk",
+            "swatch": "#e4e2dd",
+            "priceDeltaCents": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fluted-desktop-organizer",
+    "name": "Fluted Desktop Organizer",
+    "category": "Makeup Organizers",
+    "basePriceCents": 4495,
+    "published": false,
+    "taxCode": null,
+    "summary": "A compact arrangement of removable cups and divided compartments for the everyday workspace.",
+    "description": "Designed to organize tools, stationery and personal essentials. The sloped profile, removable cups and fluted exterior bring a coordinated look to the desk or vanity.",
+    "details": [
+      "Removable storage cups",
+      "Divided compartments",
+      "Open front tray",
+      "Fluted exterior"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "src": "/media/desktop-preview.webp",
+        "width": 1200,
+        "height": 900,
+        "alt": "CAD rendering of the fluted desktop organizer",
+        "label": "CAD rendering"
+      }
+    ],
+    "options": [
+      {
+        "id": "color",
+        "label": "Color",
+        "values": [
+          {
+            "id": "clay",
+            "label": "Clay",
+            "swatch": "#8d7164",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "slate",
+            "label": "Slate gray",
+            "swatch": "#656969",
+            "priceDeltaCents": 0
+          },
+          {
+            "id": "sage",
+            "label": "Sage",
+            "swatch": "#919c88",
+            "priceDeltaCents": 300
+          },
+          {
+            "id": "chalk",
+            "label": "Chalk",
+            "swatch": "#e4e2dd",
+            "priceDeltaCents": 0
+          }
+        ]
+      }
+    ]
+  }
+]
